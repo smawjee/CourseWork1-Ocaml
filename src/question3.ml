@@ -14,10 +14,31 @@ type nondesc = rdesc list * rdesc list
 (* a (3 marks) *)
 
 (* validPict : pict -> bool *)
-let validPict = failwith "Not implemented"
+). let rec validPict (p: pict) : bool =
+  match p with
+  | [] -> true  (* An empty picture is valid *)
+  | x :: ys ->  (* Use x for the first row and ys for the rest *)
+      let row_len = length x in
+      let rec check_length rows =
+        match rows with
+        | [] -> true
+        | y :: ys' -> length y = row_len && check_length ys'
+      in
+      check_length ys
+;;
+
 
 (* validNondesc : nondesc -> bool *)
-let validNondesc = failwith "Not implemented"
+let validNondesc (desc: nondesc) (p: pict) : bool =
+  let (row_descs, col_descs) = desc in
+  let num_rows = length p in
+  let num_cols =
+    match p with
+    | [] -> 0
+    | x :: ys -> length x  (* Use x for the first row and ys for the rest *)
+  in
+  length row_descs = num_rows && length col_descs = num_cols;;
+
 
 
 (* b (4 marks) *)
