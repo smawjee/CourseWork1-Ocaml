@@ -2,35 +2,31 @@
 
 (* a *)
 (* shiftL : int -> 'a list -> 'a list *)
-let rec append xs ys =
-  match xs with
-  | [] -> ys
-  | x :: xs  -> x :: append xs ys;;
-
   (* The shiftL function shifts a list to the left by n positions. *)
 (* Base Case: If n is 0, the function returns the list as-is. *)
 (* Recursive Case: If n is greater than 0, it recursively calls itself with n - 1 *)
 (* The shiftL function shifts a list to the left by n positions. *)
 (* and the list formed by moving the head element to the end using concat. *)
 
-
-
-let rec shiftL n  xs =
-match xs with
-| [] -> []
-| x :: xs  ->
-if n = 0 then x :: xs
-else shiftL (n - 1) ( append xs [x] );;
+let rec shiftL n xs =
+  match xs with
+  | [] -> []  (* An empty list remains empty *)
+  | x :: xs ->
+      if n = 0 then x :: xs  (* If no shift is needed, return the list as is *)
+      else shiftL (n - 1) (xs @ [x])  (* Move the first element to the end and reduce the shift count *)
 
 
 
 (* shiftR : int -> 'a list -> 'a list *)
-let shiftR n xs =
-  let len = length xs in
-  if len = 0 then xs 
-  else shiftL (len - (n mod len)) xs
-;;
+let rec length xs =
+  match xs with
+  | [] -> 0
+  | _ :: xs -> 1 + length xs;;
 
+  let shiftR n xs =
+  if length xs = 0 then xs
+  else shiftL (length xs - (n mod (length xs))) xs
+;;
 
 
 (* b *)
